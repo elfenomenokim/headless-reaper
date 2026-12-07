@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
-__version__ = "0.1.6"
+from importlib.metadata import PackageNotFoundError, version
+
+try:
+    __version__ = version("headless-reaper")
+except PackageNotFoundError:
+    __version__ = "0.1.7"  # Uninstalled Python reference used by the source-tree parity checks.
 
 from .clones import clean_clones  # noqa: E402
 from .detect import Group, find_groups  # noqa: E402
